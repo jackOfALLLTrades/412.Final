@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GoalPost</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0f0a1f;
+  --card:#1a1333;
+  --text:#f3f0ff;
+  --muted:#b9b3d9;
+  --accent:#a855f7;
+  --accent-glow:#c084fc;
+  --border:#2a1f4a;
+  --success:#34d399;
+  --danger:#ff4d4d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin:0;
+  font-family:'DM Sans', sans-serif;
+  background: radial-gradient(circle at top, #1a1333, #0f0a1f);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ── VIEWS ── */
+.view { display:none; }
+.view.active { display:flex; }
+
+/* ══════════════════════════════
+   LOGIN
+══════════════════════════════ */
+#loginView {
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.card {
+  background:var(--card);
+  padding:32px 28px;
+  border-radius:18px;
+  width:340px;
+  border:1px solid var(--border);
+  box-shadow:0 16px 50px rgba(0,0,0,0.5), 0 0 40px rgba(168,85,247,0.08);
+}
+
+.logo {
+  font-family:'Syne', sans-serif;
+  color:#c084fc;
+  font-size:24px;
+  font-weight:700;
+  margin:0 0 4px;
+}
+
+.tagline {
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 24px;
+}
+
+.field-label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.07em;
+  margin:14px 0 5px;
+}
+
+.card input {
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#120d25;
+  color:white;
+  font-family:'DM Sans', sans-serif;
+  font-size:14px;
+  transition:border 0.15s;
+}
+
+.card input:focus {
+  outline:none;
+  border-color:var(--accent);
+}
+
+.btn-primary {
+  width:100%;
+  padding:11px;
+  margin-top:18px;
+  border:none;
+  border-radius:8px;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  font-family:'DM Sans', sans-serif;
+  font-size:14px;
+  font-weight:500;
+  box-shadow:0 0 14px rgba(168,85,247,0.4);
+  transition:all 0.15s;
+}
+
+.btn-primary:hover {
+  transform:scale(1.02);
+  box-shadow:0 0 22px rgba(168,85,247,0.55);
+}
+
+.btn-secondary {
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  font-family:'DM Sans', sans-serif;
+  font-size:14px;
+  transition:all 0.15s;
+}
+
+.btn-secondary:hover {
+  border-color:var(--accent);
+  color:var(--text);
+}
+
+.message {
+  margin-top:12px;
+  font-size:13px;
+  min-height:18px;
+}
+.message.error   { color:#ff6b6b; }
+.message.success { color:#34d399; }
+
+/* ══════════════════════════════
+   DASHBOARD
+══════════════════════════════ */
+#dashView {
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width:220px;
+  min-height:100vh;
+  background:#140f2a;
+  padding:24px 16px;
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex-shrink:0;
+}
+
+.sidebar .logo {
+  margin-bottom:24px;
+  padding-left:8px;
+}
+
+.nav-item {
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:500;
+  transition:all 0.15s;
+}
+
+.nav-item:hover   { background:var(--accent); color:white; }
+.nav-item.active  { background:#251b4a; color:var(--text); }
+
+/* MAIN */
+.main {
+  flex:1;
+  padding:28px;
+  max-width:860px;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:24px;
+}
+
+.header h1 {
+  margin:0;
+  font-family:'Syne', sans-serif;
+  font-size:26px;
+}
+
+.user-pill {
+  color:var(--muted);
+  font-size:13px;
+  background:#1e163d;
+  padding:6px 14px;
+  border-radius:20px;
+  border:1px solid var(--border);
+}
+
+/* STATS */
+.stats {
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.stat-card {
+  flex:1;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+}
+
+.stat-card .label {
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.07em;
+  margin-bottom:4px;
+}
+
+.stat-card .value {
+  font-size:22px;
+  font-family:'Syne', sans-serif;
+  font-weight:700;
+  color:var(--accent-glow);
+}
+
+/* FORM */
+.goal-form {
+  background:var(--card);
+  padding:18px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  margin-bottom:24px;
+}
+
+.goal-form h3 {
+  margin:0 0 14px;
+  font-family:'Syne', sans-serif;
+  font-size:15px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+
+.form-row {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.form-row input,
+.form-row select {
+  flex:1;
+  min-width:140px;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#120d25;
+  color:white;
+  font-family:'DM Sans', sans-serif;
+  font-size:14px;
+  transition:border 0.15s;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline:none;
+  border-color:var(--accent);
+}
+
+.type-toggle {
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.type-btn {
+  flex:1;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#120d25;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:13px;
+  font-family:'DM Sans', sans-serif;
+  transition:all 0.15s;
+  text-align:center;
+}
+
+.type-btn.selected {
+  background:#2d1f5a;
+  border-color:var(--accent);
+  color:var(--accent-glow);
+}
+
+.add-btn {
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  font-family:'DM Sans', sans-serif;
+  font-size:14px;
+  font-weight:500;
+  box-shadow:0 0 12px rgba(168,85,247,0.35);
+  transition:all 0.15s;
+}
+
+.add-btn:hover {
+  transform:scale(1.02);
+  box-shadow:0 0 20px rgba(168,85,247,0.5);
+}
+
+.error {
+  color:#ff6b6b;
+  font-size:13px;
+  margin-top:10px;
+}
+
+/* GOAL CARDS */
+.goals-grid {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.goal {
+  background:var(--card);
+  padding:16px 18px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  transition:border 0.2s;
+}
+
+.goal:hover { border-color:#3d2a6a; }
+.goal.completed-goal { opacity:0.7; border-color:#1f3a2a; }
+
+.goal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.goal-meta { display:flex; flex-direction:column; gap:3px; }
+
+.goal-title {
+  font-weight:600;
+  font-family:'Syne', sans-serif;
+  font-size:15px;
+}
+
+.goal-title.struck {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+
+.goal-badges {
+  display:flex;
+  gap:6px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.badge {
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:20px;
+  font-weight:500;
+}
+
+.badge-category { background:#2a1f4a; color:var(--muted); }
+.badge-type     { background:#1e2f40; color:#67d5f7; }
+.badge-done     { background:#1a3a28; color:var(--success); }
+
+/* PROGRESS */
+.progress-section { margin-top:14px; }
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+.progress-bar {
+  height:8px;
+  background:#2a1f4a;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.fill {
+  height:100%;
+  background:linear-gradient(90deg, var(--accent), var(--accent-glow));
+  border-radius:5px;
+  transition:width 0.3s ease;
+}
+
+input[type="range"] {
+  width:100%;
+  margin-top:10px;
+  accent-color:var(--accent);
+  cursor:pointer;
+}
+
+/* CHECKBOX */
+.checkbox-section {
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.checkbox-section label {
+  font-size:13px;
+  color:var(--muted);
+  cursor:pointer;
+  user-select:none;
+}
+
+.custom-checkbox {
+  width:20px;
+  height:20px;
+  accent-color:var(--success);
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+/* ACTIONS */
+.actions {
+  margin-top:12px;
+  display:flex;
+  gap:8px;
+}
+
+.actions button {
+  padding:5px 14px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+  font-family:'DM Sans', sans-serif;
+  font-weight:500;
+  transition:opacity 0.15s;
+}
+
+.actions button:hover { opacity:0.8; }
+
+.btn-delete {
+  background:#3a1212;
+  color:#ff6b6b;
+  border:1px solid #5a1a1a !important;
+}
+
+.btn-edit {
+  background:#1e163d;
+  color:var(--muted);
+  border:1px solid var(--border) !important;
+}
+
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:40px 20px;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN VIEW ══ -->
+<div id="loginView" class="view">
+  <div class="card">
+    <div class="logo">⚑ GoalPost</div>
+    <p class="tagline">Stay on top of your goals and schedule</p>
+
+    <label class="field-label">Email</label>
+    <input id="loginEmail" type="email" placeholder="you@example.com">
+
+    <label class="field-label">Password</label>
+    <input id="loginPassword" type="password" placeholder="••••••••">
+
+    <button class="btn-primary" onclick="login()">Login</button>
+    <button class="btn-secondary" onclick="register()">Create Account</button>
+
+    <div id="loginMsg" class="message"></div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD VIEW ══ -->
+<div id="dashView" class="view">
+
+  <div class="sidebar">
+    <div class="logo">⚑ GoalPost</div>
+    <div class="nav-item active">Dashboard</div>
+    <div class="nav-item">Folders - Coming Soon!</div>
+    <div class="nav-item">Analytics - Coming Soon!</div>
+    <div class="nav-item" onclick="logout()">Logout</div>
+  </div>
+
+  <div class="main">
+
+    <div class="header">
+      <h1>Dashboard</h1>
+      <div class="user-pill">👤 <span id="userLabel"></span></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">Total Goals</div>
+        <div class="value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Completed</div>
+        <div class="value" id="statDone">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Avg Progress</div>
+        <div class="value" id="statAvg">—</div>
+      </div>
+    </div>
+
+    <div class="goal-form">
+      <h3>New Goal</h3>
+      <div class="form-row">
+        <input id="goalName" placeholder="Goal name…">
+        <select id="goalCategory">
+          <option value="">Category</option>
+          <option value="Health">Health</option>
+          <option value="Social">Social</option>
+          <option value="Emotional">Emotional</option>
+          <option value="Business">Business</option>
+          <option value="Learning">Learning</option>
+          <option value="Finance">Finance</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="type-toggle">
+        <div class="type-btn selected" id="typeProgress" onclick="selectType('progress')">📊 Progress Bar</div>
+        <div class="type-btn" id="typeCheckbox" onclick="selectType('checkbox')">✅ Checkbox</div>
+      </div>
+
+      <button class="add-btn" onclick="addGoal()">+ Add Goal</button>
+      <p id="formError" class="error"></p>
+    </div>
+
+    <div class="goals-grid" id="goals"></div>
+
+  </div>
+</div>
+
+<script>
+// ── API Configuration ──
+const API_URL = 'http://localhost/goalpost/'; // Change this to your actual path
+let goals = [];
+let currentUser = sessionStorage.getItem("user") || null;
+let selectedType = "progress";
+
+// ── API Helper Functions ──
+async function apiCall(endpoint, data) {
+  try {
+    const response = await fetch(API_URL + endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data)
+    });
+    return await response.json();
+  } catch (error) {
+    console.error('API Error:', error);
+    return {
+      success: false,
+      message: 'Connection error. Please check if the server is running.'
+    };
+  }
+}
+
+// ── View switching ──
+function showView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function showMsg(text, type) {
+  const el = document.getElementById("loginMsg");
+  el.textContent = text;
+  el.className = "message " + type;
+}
+
+// ── Auth ──
+async function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  
+  if (!email || !password) {
+    return showMsg("Please enter email and password.", "error");
+  }
+  
+  const result = await apiCall('auth.php', {
+    action: 'login',
+    email: email,
+    password: password
+  });
+  
+  if (result.success) {
+    currentUser = email;
+    sessionStorage.setItem("user", currentUser);
+    showMsg("Login successful!", "success");
+    setTimeout(() => openDashboard(), 500);
+  } else {
+    showMsg(result.message, "error");
+  }
+}
+
+async function register() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  
+  if (!email || !password) {
+    return showMsg("Enter email and password to register.", "error");
+  }
+  
+  const result = await apiCall('auth.php', {
+    action: 'register',
+    email: email,
+    password: password
+  });
+  
+  if (result.success) {
+    showMsg(result.message, "success");
+  } else {
+    showMsg(result.message, "error");
+  }
+}
+
+function logout() {
+  if (!confirm("Log out?")) return;
+  currentUser = null;
+  sessionStorage.removeItem("user");
+  goals = [];
+  showView("loginView");
+}
+
+async function openDashboard() {
+  document.getElementById("userLabel").textContent = currentUser;
+  showView("dashView");
+  await loadGoals();
+}
+
+// ── Load Goals from Database ──
+async function loadGoals() {
+  const result = await apiCall('goals.php', {
+    action: 'get_goals',
+    user_email: currentUser
+  });
+  
+  if (result.success) {
+    goals = result.goals;
+    render();
+  } else {
+    console.error('Failed to load goals:', result.message);
+    goals = [];
+    render();
+  }
+}
+
+// ── Enter key on login ──
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && document.getElementById("loginView").classList.contains("active")) {
+    login();
+  }
+});
+
+// ── Goal type toggle ──
+function selectType(type) {
+  selectedType = type;
+  document.getElementById("typeProgress").classList.toggle("selected", type === "progress");
+  document.getElementById("typeCheckbox").classList.toggle("selected", type === "checkbox");
+}
+
+// ── Stats ──
+function updateStats() {
+  const total = goals.length;
+  const done = goals.filter(g =>
+    g.type === "checkbox" ? g.checked : g.progress === 100
+  ).length;
+  const progressGoals = goals.filter(g => g.type === "progress");
+  const avg = progressGoals.length
+    ? Math.round(progressGoals.reduce((s, g) => s + g.progress, 0) / progressGoals.length)
+    : null;
+  document.getElementById("statTotal").textContent = total;
+  document.getElementById("statDone").textContent = done;
+  document.getElementById("statAvg").textContent = avg !== null ? avg + "%" : "—";
+}
+
+// ── Render Goals ──
+function render() {
+  const container = document.getElementById("goals");
+  container.innerHTML = "";
+  updateStats();
+
+  if (goals.length === 0) {
+    container.innerHTML = `<div class="empty">No goals yet — add one above to get started!</div>`;
+    return;
+  }
+
+  goals.forEach((g, index) => {
+    const isCompleted = g.type === "checkbox" ? g.checked : g.progress === 100;
+    const div = document.createElement("div");
+    div.className = "goal" + (isCompleted ? " completed-goal" : "");
+
+    const completedBadge = isCompleted ? `<span class="badge badge-done">✓ Done</span>` : "";
+
+    const interactiveSection = g.type === "progress" ? `
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Progress</span>
+          <span>${g.progress}%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="fill" style="width:${g.progress}%"></div>
+        </div>
+        <input type="range" min="0" max="100" value="${g.progress}"
+          oninput="updateProgress(${index}, this.value)">
+      </div>` : `
+      <div class="checkbox-section">
+        <input type="checkbox" class="custom-checkbox" id="chk_${index}"
+          ${g.checked ? "checked" : ""}
+          onchange="toggleCheck(${index}, this.checked)">
+        <label for="chk_${index}">${g.checked ? "Completed!" : "Mark as complete"}</label>
+      </div>`;
+
+    div.innerHTML = `
+      <div class="goal-header">
+        <div class="goal-meta">
+          <div class="goal-title ${isCompleted && g.type === 'checkbox' ? 'struck' : ''}">${g.name}</div>
+          <div class="goal-badges">
+            <span class="badge badge-category">${g.genre}</span>
+            <span class="badge badge-type">${g.type === 'checkbox' ? '✅ Checkbox' : '📊 Progress'}</span>
+            ${completedBadge}
+          </div>
+        </div>
+      </div>
+      ${interactiveSection}
+      <div class="actions">
+        <button class="btn-edit" onclick="editGoal(${index})">✏ Edit</button>
+        <button class="btn-delete" onclick="removeGoal(${index})">✕ Delete</button>
+      </div>`;
+
+    container.appendChild(div);
+  });
+}
+
+// ── Add Goal ──
+async function addGoal() {
+  const name = document.getElementById("goalName").value.trim();
+  const genre = document.getElementById("goalCategory").value;
+  const error = document.getElementById("formError");
+  error.textContent = "";
+  
+  if (!name || !genre) {
+    error.textContent = "Please enter a goal name and select a category.";
+    return;
+  }
+  
+  const result = await apiCall('goals.php', {
+    action: 'add_goal',
+    user_email: currentUser,
+    name: name,
+    category: genre,
+    type: selectedType,
+    progress: 0,
+    checked: false
+  });
+  
+  if (result.success) {
+    document.getElementById("goalName").value = "";
+    document.getElementById("goalCategory").value = "";
+    await loadGoals();
+  } else {
+    error.textContent = result.message;
+  }
+}
+
+// ── Update Progress ──
+async function updateProgress(index, value) {
+  const goal = goals[index];
+  const result = await apiCall('goals.php', {
+    action: 'update_goal',
+    user_email: currentUser,
+    goal_id: goal.id,
+    progress: parseInt(value)
+  });
+  
+  if (result.success) {
+    goals[index].progress = parseInt(value);
+    render();
+  }
+}
+
+// ── Toggle Checkbox ──
+async function toggleCheck(index, checked) {
+  const goal = goals[index];
+  const result = await apiCall('goals.php', {
+    action: 'update_goal',
+    user_email: currentUser,
+    goal_id: goal.id,
+    checked: checked
+  });
+  
+  if (result.success) {
+    goals[index].checked = checked;
+    render();
+  }
+}
+
+// ── Edit Goal ──
+async function editGoal(index) {
+  const goal = goals[index];
+  const newName = prompt("Edit goal name:", goal.name);
+  
+  if (newName && newName.trim()) {
+    const result = await apiCall('goals.php', {
+      action: 'update_goal',
+      user_email: currentUser,
+      goal_id: goal.id,
+      name: newName.trim()
+    });
+    
+    if (result.success) {
+      goals[index].name = newName.trim();
+      render();
+    }
+  }
+}
+
+// ── Remove Goal ──
+async function removeGoal(index) {
+  const goal = goals[index];
+  
+  if (!confirm(`Delete "${goal.name}"?`)) return;
+  
+  const result = await apiCall('goals.php', {
+    action: 'delete_goal',
+    user_email: currentUser,
+    goal_id: goal.id
+  });
+  
+  if (result.success) {
+    await loadGoals();
+  }
+}
+
+// ── Init ──
+if (currentUser) {
+  openDashboard();
+} else {
+  showView("loginView");
+}
+</script>
+
+</body>
+</html>
